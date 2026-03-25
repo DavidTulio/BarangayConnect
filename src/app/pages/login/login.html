@@ -1,0 +1,66 @@
+<div class="min-h-screen bg-[#020818] flex items-center justify-center px-4">
+
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative w-full max-w-md">
+
+    <div class="text-center mb-8">
+      <a routerLink="/" class="inline-flex items-center gap-3 justify-center">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-700/40">
+          B
+        </div>
+        <span class="text-white font-bold text-xl tracking-tight">
+          Barangay<span class="text-blue-400">Connect</span>
+        </span>
+      </a>
+      <h2 class="text-2xl font-bold text-white mt-6 mb-1">Welcome back</h2>
+      <p class="text-blue-200/50 text-sm">Sign in to your account to continue</p>
+    </div>
+
+    <div class="bg-blue-950/30 border border-blue-900/40 rounded-2xl p-8">
+
+      @if (errorMessage) {
+        <div class="bg-red-500/10 border border-red-500/30 text-red-400 text-sm px-4 py-3 rounded-xl mb-6">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-blue-200/70 mb-2">Email Address</label>
+          <input formControlName="email" type="email" placeholder="juan@email.com"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 focus:bg-blue-950/70 transition-all" />
+          @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Please enter a valid email.</span>
+          }
+        </div>
+
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-sm font-medium text-blue-200/70">Password</label>
+          </div>
+          <input formControlName="password" type="password" placeholder="••••••••"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 focus:bg-blue-950/70 transition-all" />
+          @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Password is required.</span>
+          }
+        </div>
+
+        <button type="submit" [disabled]="loading"
+                class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-blue-700/30">
+          {{ loading ? 'Signing in...' : 'Sign In' }}
+        </button>
+
+      </form>
+    </div>
+
+    <p class="text-center text-blue-200/40 text-sm mt-6">
+      Don't have an account?
+      <a routerLink="/register" class="text-blue-400 hover:text-blue-300 font-medium transition">
+        Create one here
+      </a>
+    </p>
+
+  </div>
+</div>

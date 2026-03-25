@@ -1,0 +1,79 @@
+<nav class="bg-[#020818]/90 border-b border-blue-900/30 sticky top-0 z-50 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a routerLink="/" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-700/40 group-hover:shadow-blue-500/50 transition-all group-hover:scale-105">
+        B
+      </div>
+      <span class="text-white font-bold text-lg tracking-tight">
+        Barangay<span class="text-blue-400">Connect</span>
+      </span>
+    </a>
+
+    <!-- Nav Links -->
+    <div class="hidden md:flex items-center gap-1">
+      <a routerLink="/" routerLinkActive="bg-blue-950/60 text-white"
+         [routerLinkActiveOptions]="{exact:true}"
+         class="text-blue-200/60 hover:text-white hover:bg-blue-950/60 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+        Home
+      </a>
+      <a routerLink="/request" routerLinkActive="bg-blue-950/60 text-white"
+         class="text-blue-200/60 hover:text-white hover:bg-blue-950/60 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+        Request
+      </a>
+      <a routerLink="/tracker" routerLinkActive="bg-blue-950/60 text-white"
+         class="text-blue-200/60 hover:text-white hover:bg-blue-950/60 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+        Track
+      </a>
+      <a routerLink="/announcements" routerLinkActive="bg-blue-950/60 text-white"
+         class="text-blue-200/60 hover:text-white hover:bg-blue-950/60 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+        Announcements
+      </a>
+      <a routerLink="/report" routerLinkActive="bg-blue-950/60 text-white"
+         class="text-blue-200/60 hover:text-white hover:bg-blue-950/60 px-4 py-2 rounded-lg text-sm font-medium transition-all">
+        Report
+      </a>
+
+      @if (isAdmin) {
+        <a routerLink="/admin" routerLinkActive="bg-yellow-500/10 text-yellow-400"
+           class="text-yellow-400/70 hover:text-yellow-400 hover:bg-yellow-500/10 px-4 py-2 rounded-lg text-sm font-medium transition-all border border-transparent hover:border-yellow-500/20">
+          🛡️ Admin
+        </a>
+      }
+    </div>
+
+    <!-- Auth Buttons -->
+    <div class="flex items-center gap-3">
+
+      @if (!user) {
+        <a routerLink="/login"
+           class="text-blue-200/70 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-blue-950/60">
+          Login
+        </a>
+        <a routerLink="/register"
+           class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-lg shadow-blue-700/30 hover:shadow-blue-500/40 hover:scale-105">
+          Register
+        </a>
+      }
+
+      @if (user) {
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 bg-blue-950/50 border border-blue-900/40 px-3 py-2 rounded-lg">
+            <div class="w-7 h-7 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center text-white text-xs font-bold">
+              {{ user.displayName ? user.displayName[0].toUpperCase() : user.email![0].toUpperCase() }}
+            </div>
+            <span class="text-white text-sm font-medium hidden md:block">
+              {{ user.displayName || user.email }}
+            </span>
+          </div>
+          <button (click)="logout()"
+                  class="text-blue-200/60 hover:text-red-400 px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-red-500/10 border border-transparent hover:border-red-500/20">
+            Logout
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+</nav>

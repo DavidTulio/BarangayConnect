@@ -1,0 +1,100 @@
+<div class="min-h-screen bg-[#020818] flex items-center justify-center px-4 py-12">
+
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="relative w-full max-w-md">
+
+    <div class="text-center mb-8">
+      <a routerLink="/" class="inline-flex items-center gap-3 justify-center">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-700/40">
+          B
+        </div>
+        <span class="text-white font-bold text-xl tracking-tight">
+          Barangay<span class="text-blue-400">Connect</span>
+        </span>
+      </a>
+      <h2 class="text-2xl font-bold text-white mt-6 mb-1">Create an account</h2>
+      <p class="text-blue-200/50 text-sm">Register to access barangay services online</p>
+    </div>
+
+    <div class="bg-blue-950/30 border border-blue-900/40 rounded-2xl p-8">
+
+      @if (errorMessage) {
+        <div class="bg-red-500/10 border border-red-500/30 text-red-400 text-sm px-4 py-3 rounded-xl mb-6">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (successMessage) {
+        <div class="bg-green-500/10 border border-green-500/30 text-green-400 text-sm px-4 py-3 rounded-xl mb-6">
+          {{ successMessage }}
+        </div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-blue-200/70 mb-2">Full Name</label>
+          <input formControlName="fullName" type="text" placeholder="Juan Dela Cruz"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all" />
+          @if (registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Full name is required.</span>
+          }
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-blue-200/70 mb-2">Email Address</label>
+          <input formControlName="email" type="email" placeholder="juan@email.com"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all" />
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Please enter a valid email.</span>
+          }
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-blue-200/70 mb-2">Phone Number</label>
+          <input formControlName="phone" type="tel" placeholder="09XX XXX XXXX"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all" />
+          @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Phone number is required.</span>
+          }
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-blue-200/70 mb-2">Password</label>
+          <input formControlName="password" type="password" placeholder="••••••••"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all" />
+          @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Password must be at least 6 characters.</span>
+          }
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-blue-200/70 mb-2">Confirm Password</label>
+          <input formControlName="confirmPassword" type="password" placeholder="••••••••"
+                 class="w-full bg-[#020818] border border-blue-900/50 text-white placeholder-blue-200/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all" />
+          @if (registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Please confirm your password.</span>
+          }
+          @if (registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched) {
+            <span class="text-red-400 text-xs mt-1 block">Passwords do not match.</span>
+          }
+        </div>
+
+        <button type="submit" [disabled]="loading"
+                class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all shadow-lg shadow-blue-700/30">
+          {{ loading ? 'Creating account...' : 'Create Account' }}
+        </button>
+
+      </form>
+    </div>
+
+    <p class="text-center text-blue-200/40 text-sm mt-6">
+      Already have an account?
+      <a routerLink="/login" class="text-blue-400 hover:text-blue-300 font-medium transition">
+        Sign in here
+      </a>
+    </p>
+
+  </div>
+</div>
